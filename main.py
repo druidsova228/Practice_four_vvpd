@@ -1,0 +1,52 @@
+import numpy as np
+
+
+def creating_array():
+    while True:
+        choice_len = input('Choose an option:\n'
+            '1 - Enter size of the array\n' 
+            '2 - Go back to main menu\n'
+        )
+        if choice_len == '1':
+            length_rows = int(input('Enter the vertical size of your array\n'))
+            length_cols = int(input('Enter the horizontal size of your array\n'))
+        elif choice_len == '2':
+            return np.array([])
+        else:
+            raise Exception
+        
+        way_of_creating = input('Choose a way to create an array:\n'
+            '1 - Manually\n'
+            '2 - Automatically (filling with random numbers from 0 to 100)\n'
+            '3 - Go back\n'
+        )
+
+        if way_of_creating == '1':
+
+            array = np.zeros((length_rows, length_cols), dtype='int64')
+            for i in range(length_rows):
+                for j in range(length_cols):
+                    print(f'Row {i + 1}; Col {j + 1}')
+                    array[i, j] = int(input('Enter your element:\n'))
+            return array
+        
+        elif way_of_creating == '2':
+
+            array = np.random.randint(0, 101, (length_rows, length_cols))
+            return array
+
+        elif way_of_creating == '3':
+            continue
+
+        else:
+            raise Exception
+
+print('Welcome to my program!!!')
+while True:
+    choice = input('Choose an option:\n'
+        '1 - Create an array\n'
+    )
+
+    if choice == '1':
+        arr = creating_array()
+        

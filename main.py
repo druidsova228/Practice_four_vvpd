@@ -86,8 +86,11 @@ def func_b(matrix: np.ndarray):
     print('Main diagonal:', matrix.diagonal(), sep='\n')
     print('Secondary diagonal', matrix.T[::-1].diagonal(), sep='\n')
 
-def func_c(matrix):
-    pass
+
+def func_c(matrix: np.ndarray):
+    triang = np.triu(matrix, 1).flatten()
+    print('The amount of positive elements above main diagonal:')
+    print(triang[triang > 0].size)
 
 def func_d(matrix):
     pass

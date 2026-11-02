@@ -82,8 +82,9 @@ def func_a(matrix: np.ndarray):
         print(f'Column {j + 1}: {sum_cols[j]}')
 
 
-def func_b(matrix):
-    pass
+def func_b(matrix: np.ndarray):
+    print('Main diagonal:', matrix.diagonal(), sep='\n')
+    print('Secondary diagonal', matrix.T[::-1].diagonal(), sep='\n')
 
 def func_c(matrix):
     pass

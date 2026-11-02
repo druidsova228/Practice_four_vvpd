@@ -41,12 +41,21 @@ def creating_array():
         else:
             raise Exception
 
+
 print('Welcome to my program!!!')
-while True:
+arr = np.array([])
+
+while True:   
     choice = input('Choose an option:\n'
-        '1 - Create an array\n'
+        '1 - Create a new array\n'
+        '2 - Show array\n'
     )
 
     if choice == '1':
         arr = creating_array()
-        
+
+    if choice == '2':
+        if len(arr) == 0:
+            print('Your array is empty!\n' + 'You need to create it first!')
+        else:
+            print(arr)

@@ -92,8 +92,12 @@ def func_c(matrix: np.ndarray):
     print('The amount of positive elements above main diagonal:')
     print(triang[triang > 0].size)
 
-def func_d(matrix):
-    pass
+
+def func_d(matrix: np.ndarray):
+    means_rows = matrix.mean(axis=1)
+    print('Rows with maximum mean:')
+    print(*(np.where(means_rows == means_rows.max())[0] + 1), sep=', ')
+    print('mean =', means_rows.max())
 
 def func_e(matrix):
     pass

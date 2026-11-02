@@ -99,8 +99,16 @@ def func_d(matrix: np.ndarray):
     print(*(np.where(means_rows == means_rows.max())[0] + 1), sep=', ')
     print('mean =', means_rows.max())
 
-def func_e(matrix):
-    pass
+
+def func_e(matrix: np.ndarray):
+    flag = True
+    for i in range(matrix.shape[0]):
+        row = matrix[i]
+        if np.all(row != 0):
+            print(f'Sum for row {i + 1}: {row[row > 0].sum()}')
+            flag = False
+    if flag:
+        print('Every row contains a zero!')
 
 
 print('Welcome to my program!!!')

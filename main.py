@@ -43,7 +43,48 @@ def creating_array():
 
 
 def functions(array):
+    choose = input('Choose what you wnat to do with an array:\n'
+        'a) Calculate the sum of each row and column of array'
+        'b) Print main and secondary diagonals of array-matrix'
+        'c) Count number of positive elements above main diagonal'
+        'd) Find a row with maximum value of mean'
+        'e) Calculate the sum of positive elements for rows without zeros'
+    )
+    if choose == 'a':
+        func_a(array)
+
+    elif choose == 'b':
+        func_b(array)
+
+    elif choose == 'c':
+        func_c(array)
+
+    elif choose == 'd':
+        func_d(array)
+
+    elif choose == 'e':
+        func_e(array)
+
+    else:
+        raise Exception
+
+
+def func_a(matrix):
     pass
+
+
+def func_b(matrix):
+    pass
+
+def func_c(matrix):
+    pass
+
+def func_d(matrix):
+    pass
+
+def func_e(matrix):
+    pass
+
 
 print('Welcome to my program!!!')
 arr = np.array([])

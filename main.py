@@ -44,11 +44,11 @@ def creating_array():
 
 def functions(array):
     choose = input('Choose what you wnat to do with an array:\n'
-        'a) Calculate the sum of each row and column of array'
-        'b) Print main and secondary diagonals of array-matrix'
-        'c) Count number of positive elements above main diagonal'
-        'd) Find a row with maximum value of mean'
-        'e) Calculate the sum of positive elements for rows without zeros'
+        'a) Calculate the sum of each row and column of array\n'
+        'b) Print main and secondary diagonals of array-matrix\n'
+        'c) Count number of positive elements above main diagonal\n'
+        'd) Find a row with maximum value of mean\n'
+        'e) Calculate the sum of positive elements for rows without zeros\n'
     )
     if choose == 'a':
         func_a(array)
@@ -69,8 +69,17 @@ def functions(array):
         raise Exception
 
 
-def func_a(matrix):
-    pass
+def func_a(matrix: np.ndarray):
+    sum_rows = matrix.sum(axis=1)
+    sum_cols = matrix.sum(axis=0)
+
+    print('Sum for rows:')
+    for i in range(matrix.shape[0]):
+        print(f'Row {i + 1}: {sum_rows[i]}')
+    
+    print('Sum for columns:')
+    for j in range(matrix.shape[1]):
+        print(f'Column {j + 1}: {sum_cols[j]}')
 
 
 def func_b(matrix):

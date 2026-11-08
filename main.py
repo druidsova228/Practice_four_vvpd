@@ -49,6 +49,7 @@ def functions(array):
         'c) Count number of positive elements above main diagonal\n'
         'd) Find a row with maximum value of mean\n'
         'e) Calculate the sum of positive elements for rows without zeros\n'
+        'f) Go back to main menu\n'
     )
     if choose == 'a':
         func_a(array)
@@ -65,6 +66,9 @@ def functions(array):
     elif choose == 'e':
         func_e(array)
 
+    elif choose == 'f':
+        pass
+    
     else:
         raise Exception
 
@@ -119,6 +123,7 @@ while True:
         '1 - Create a new array\n'
         '2 - Show array\n'
         '3 - Do some stuff with array\n'
+        '4 - Quit program\n'
     )
 
     if choice == '1':
@@ -135,3 +140,6 @@ while True:
             print('Your array is empty!\n' + 'You need to create it first!')
         else:
             functions(arr)
+
+    elif choice == '4':
+        break

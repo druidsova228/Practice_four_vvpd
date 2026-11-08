@@ -4,7 +4,7 @@ import numpy as np
 def creating_array():
     while True:
         choice_len = input('Choose an option:\n'
-            '1 - Enter size of the array\n' 
+            '1 - Enter size of the array\n'
             '2 - Go back to main menu\n'
         )
         if choice_len == '1':
@@ -14,7 +14,7 @@ def creating_array():
             return np.array([])
         else:
             raise Exception
-        
+
         way_of_creating = input('Choose a way to create an array:\n'
             '1 - Manually\n'
             '2 - Automatically (filling with random numbers from 0 to 100)\n'
@@ -29,7 +29,7 @@ def creating_array():
                     print(f'Row {i + 1}; Col {j + 1}')
                     array[i, j] = int(input('Enter your element:\n'))
             return array
-        
+
         elif way_of_creating == '2':
 
             array = np.random.randint(0, 101, (length_rows, length_cols))
@@ -68,7 +68,7 @@ def functions(array):
 
     elif choose == 'f':
         pass
-    
+
     else:
         raise Exception
 
@@ -80,7 +80,7 @@ def func_a(matrix: np.ndarray):
     print('Sum for rows:')
     for i in range(matrix.shape[0]):
         print(f'Row {i + 1}: {sum_rows[i]}')
-    
+
     print('Sum for columns:')
     for j in range(matrix.shape[1]):
         print(f'Column {j + 1}: {sum_cols[j]}')
@@ -118,28 +118,35 @@ def func_e(matrix: np.ndarray):
 print('Welcome to my program!!!')
 arr = np.array([])
 
-while True:   
-    choice = input('Choose an option:\n'
-        '1 - Create a new array\n'
-        '2 - Show array\n'
-        '3 - Do some stuff with array\n'
-        '4 - Quit program\n'
-    )
+while True:
+    try:
+        choice = input('Choose an option:\n'
+            '1 - Create a new array\n'
+            '2 - Show array\n'
+            '3 - Do some stuff with array\n'
+            '4 - Quit program\n'
+        )
 
-    if choice == '1':
-        arr = creating_array()
+        if choice == '1':
+            arr = creating_array()
 
-    elif choice == '2':
-        if len(arr) == 0:
-            print('Your array is empty!\n' + 'You need to create it first!')
+        elif choice == '2':
+            if len(arr) == 0:
+                print('Your array is empty!\n' + 'You need to create it first!')
+            else:
+                print(arr)
+
+        elif choice == '3':
+            if len(arr) == 0:
+                print('Your array is empty!\n' + 'You need to create it first!')
+            else:
+                functions(arr)
+
+        elif choice == '4':
+            break
+
         else:
-            print(arr)
+            raise Exception
 
-    elif choice == '3':
-        if len(arr) == 0:
-            print('Your array is empty!\n' + 'You need to create it first!')
-        else:
-            functions(arr)
-
-    elif choice == '4':
-        break
+    except:
+        print('Wrong input!\nTry again!')

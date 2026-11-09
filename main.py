@@ -43,7 +43,7 @@ def creating_array():
 
 
 def functions(array):
-    choose = input('Choose what you wnat to do with an array:\n'
+    choose = input('Choose an option:\n'
         'a) Calculate the sum of each row and column of array\n'
         'b) Print main and secondary diagonals of array-matrix\n'
         'c) Count number of positive elements above main diagonal\n'

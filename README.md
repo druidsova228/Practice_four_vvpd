@@ -36,4 +36,4 @@ Runs the interactive console menu: create a new array, show the current array, o
 
 ## License
 
-This project is distributed under the MIT License.
+This project is distributed under the MIT License — see the [LICENSE](LICENSE) file for details.
